@@ -144,7 +144,7 @@ namespace CET2007_Assignment___Turn_Based_Combat
             SubscribeToObserver(attack);
 
             //While loop to keep running until either one side has no health remaining, or the game is exited.
-            while ((Player.Health > 0 || Enemy.Health > 0) && gameRunning)
+            while ((Player.Health > 0 && Enemy.Health > 0) && gameRunning)
             {
                 //Manages the player's action per turn
                 string playerAction = "";
