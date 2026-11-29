@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="CET2007 Assignment - Turn Based Combat/CET2007 Assignment - Turn Based Combat.csproj" Id="39df359a-4cd9-4dea-bdfd-04dbd62b01ec" />
+  <Project Path="TurnBasedCombatGame.Tests/TurnBasedCombatGame.Tests.csproj" Id="31542545-577d-49c6-8893-dfabb16b18af" />
 </Solution>

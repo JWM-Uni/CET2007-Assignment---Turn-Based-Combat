@@ -126,12 +126,9 @@ namespace CET2007_Assignment___Turn_Based_Combat
         /// </summary>
         public void SearchCharacter()
         {
-            string searchChoice = "";
-            while (searchChoice != "knight" && searchChoice != "archer" && searchChoice != "mage")
-            {
-                Console.WriteLine("\nEnter the character you are searching for (Knight/Archer/Mage): ");
-                searchChoice = Console.ReadLine();
-            }
+            Console.WriteLine("\nEnter the character you are searching for (Knight/Archer/Mage): ");
+            string searchChoice = Console.ReadLine();
+
             //Performs a linear search through the character list to select the player's chosen character
             int index = -1;
             for (int i = 0; i < characterList.Count; i++)
@@ -214,6 +211,7 @@ namespace CET2007_Assignment___Turn_Based_Combat
             {
                 Console.WriteLine("Character type not found in list.");
             }
+            //Cannot return null due to loops requesting valid inputs
             return chosenCharacter;
         }
     }
