@@ -90,7 +90,7 @@ namespace TurnBasedCombatGame.Tests
         {
             CharacterFactory factory = new CharacterFactory();
             factory.LoadData();
-            //Adds a console input to simulate the player's search choice
+            //Adds a console input to simulate the player's creation choice
             Console.SetIn(new StringReader("Knight"));
             PlayerCombatant testPlayer = factory.CreateCharacter();
             Assert.IsInstanceOfType(testPlayer, typeof(Knight));
@@ -101,7 +101,7 @@ namespace TurnBasedCombatGame.Tests
         {
             CharacterFactory factory = new CharacterFactory();
             factory.LoadData();
-            //Adds a console input to simulate the player's search choice
+            //Adds a console input to simulate the player's creation choice
             Console.SetIn(new StringReader("Archer"));
             PlayerCombatant testPlayer = factory.CreateCharacter();
             Assert.IsInstanceOfType(testPlayer, typeof(Archer));
@@ -112,7 +112,7 @@ namespace TurnBasedCombatGame.Tests
         {
             CharacterFactory factory = new CharacterFactory();
             factory.LoadData();
-            //Adds a console input to simulate the player's search choice
+            //Adds a console input to simulate the player's creation choice
             Console.SetIn(new StringReader("Mage"));
             PlayerCombatant testPlayer = factory.CreateCharacter();
             Assert.IsInstanceOfType(testPlayer, typeof(Mage));
