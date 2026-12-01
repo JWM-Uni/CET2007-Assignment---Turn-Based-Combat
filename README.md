@@ -1,5 +1,13 @@
 # CET2007 Assignment - Turn Based Combat
 
+## Purpose of the Code
+
+This code was created to meet the Game Character and Battle System scenario (Scenario 1) for the CET 2007 Assignment. The goal was to simulate a turn-based battle system where the player can manage a selection of characters, and select to either start the battle, search for a character, sort the characters, view character information, or exit. Each of the 3 character types has their own base stats, names, and a custom skill unique to them. 
+
+When the battle is started, the player chooses one of the 3 characters to play as and it put against an enemy that has it's own stats and name. On their turn, the player can choose from one of the following: attack, defend, skill, view character info, or quit. The corresponding action is then performed and then enemy then takes their turn. As specified, the enemy performs only basic attacks (this could be expanded upon with future development). The battle then ends and the result of the battle is outputted when either the player's character or the enemy are reduced to 0 health, or the player quits the game.
+
+Character Data/Their Battle Stats are saved and loading using a JSON file called "characterData.json", and the actions taken throughout the battle are logged in a text file called "log.txt". User inputs are handled appropriately when actions are made, and the file saving/loading has error-handling to ensure that the data will still be accessible.
+
 ## Prerequisites
 
 Visual Studio 2026
