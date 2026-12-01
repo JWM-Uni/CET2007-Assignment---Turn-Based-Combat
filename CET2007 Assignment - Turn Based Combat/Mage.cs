@@ -29,6 +29,10 @@ namespace CET2007_Assignment___Turn_Based_Combat
             Console.WriteLine(Name + " used " + SkillName + ".");
             Logger.GetInstance().Log("Player (" + Type + ") used " + SkillName);
             Health += 40;
+            if (Health > 120)
+            {
+                Health = 120;
+            }
             Console.WriteLine("Healed 40 health.");
             Logger.GetInstance().Log("Player healed 40 health");
             //Returns 0 because it doesn't do damage

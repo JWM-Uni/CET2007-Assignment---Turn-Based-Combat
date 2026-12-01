@@ -28,6 +28,10 @@ namespace CET2007_Assignment___Turn_Based_Combat
         /// <param name="damage"></param>
         public override void TakeDamage(int damage)
         {
+            if (damage < 0)
+            {
+                damage = 0;
+            }
             Console.WriteLine("\n" + Name + " took " + damage + " damage from the attack.");
             Logger.GetInstance().Log(Type + " " + Name + " took " + damage + " damage from the player attack.");
             Health -= damage;
