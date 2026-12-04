@@ -84,10 +84,14 @@
     <Compile Include="GameManager.cs" />
     <Compile Include="IComparable.cs" />
     <Compile Include="IDamageObserver.cs" />
+    <Compile Include="InvalidDamageValuesException.cs" />
+    <Compile Include="InvalidGameStateException.cs" />
     <Compile Include="JsonManager.cs" />
     <Compile Include="Knight.cs" />
     <Compile Include="Logger.cs" />
     <Compile Include="Mage.cs" />
+    <Compile Include="NegativeDamageTakenException.cs" />
+    <Compile Include="ObserverNotSubscribedException.cs" />
     <Compile Include="PlayerCombatant.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

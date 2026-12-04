@@ -30,7 +30,7 @@ namespace CET2007_Assignment___Turn_Based_Combat
         {
             if (damage < 0)
             {
-                damage = 0;
+                throw new NegativeDamageTakenException("Damage taken cannot be negative. Unable to deal damage.");
             }
             Console.WriteLine("\n" + Name + " took " + damage + " damage from the attack.");
             Logger.GetInstance().Log(Type + " " + Name + " took " + damage + " damage from the player attack.");

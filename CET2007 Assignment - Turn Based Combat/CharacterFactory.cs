@@ -98,6 +98,20 @@ namespace CET2007_Assignment___Turn_Based_Combat
                 Logger.GetInstance().Log("Error loading character data: " + ex.Message);
                 Console.WriteLine("Error loading character data: " + ex.Message);
             }
+            catch (JsonException ex) //Handles errors with malformed json data and creates a new list to deal with them
+            {
+                Logger.GetInstance().Log("Error with malformed character data: " + ex.Message);
+                Console.WriteLine("Error with malformed character data: " + ex.Message);
+                Console.WriteLine("Recovering with new character data...");
+
+                characterList = new List<PlayerCombatant>();
+                Knight knight = new Knight();
+                Archer archer = new Archer();
+                Mage mage = new Mage();
+                characterList.Add(knight);
+                characterList.Add(archer);
+                characterList.Add(mage);
+            }
             catch (Exception ex) //Handles general errors with loading the character data from json
             {
                 Logger.GetInstance().Log("Error: " + ex.Message);

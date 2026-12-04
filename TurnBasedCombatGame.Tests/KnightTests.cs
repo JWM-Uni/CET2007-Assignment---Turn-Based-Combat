@@ -1,6 +1,7 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using CET2007_Assignment___Turn_Based_Combat;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
-using CET2007_Assignment___Turn_Based_Combat;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace TurnBasedCombatGame.Tests
 {
@@ -33,12 +34,10 @@ namespace TurnBasedCombatGame.Tests
         }
 
         [TestMethod]
-        public void TakeDamage_NegativeDamage_ReturnsExpectedHealth()
+        public void TakeDamage_NegativeDamage_ThrowsNegativeDamageTakenException()
         {
             Knight knight = new Knight();
-            knight.TakeDamage(-20);
-            //Should be 200 because if damage is negative it should go to 0 damage instead
-            Assert.AreEqual(200, knight.Health);
+            Assert.ThrowsException<NegativeDamageTakenException>(() => knight.TakeDamage(-20));
         }
 
         //Defend Test

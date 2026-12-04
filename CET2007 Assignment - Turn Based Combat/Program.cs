@@ -20,7 +20,30 @@ namespace CET2007_Assignment___Turn_Based_Combat
             //If start game (1) was the output of GameMenu, runs the game, otherwise the program ends
             if (startOrExit == "1")
             {
-                gameManager.RunGame();
+                try
+                {
+                    gameManager.RunGame();
+                }
+                catch (InvalidGameStateException ex)
+                {
+                    Console.WriteLine("Game State Error: " + ex);
+                    Logger.GetInstance().Log("Game State Error: " + ex);
+                }
+                catch (ObserverNotSubscribedException ex)
+                {
+                    Console.WriteLine("Observer Subscription Error: " + ex);
+                    Logger.GetInstance().Log("Observer Subscription Error: " + ex);
+                }
+                catch (InvalidDamageValuesException ex)
+                {
+                    Console.WriteLine("Invalid Damage Values Error: " + ex);
+                    Logger.GetInstance().Log("Invalid Damage Values Error: " + ex);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error: " + ex);
+                    Logger.GetInstance().Log("Error: " + ex);
+                }
             }
             else { }
         }

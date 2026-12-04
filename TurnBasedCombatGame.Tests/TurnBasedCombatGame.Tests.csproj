@@ -57,6 +57,7 @@
     <Compile Include="EnemyCombatantTests.cs" />
     <Compile Include="CharacterFactoryTests.cs" />
     <Compile Include="JsonManagerTests.cs" />
+    <Compile Include="GameManagerTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

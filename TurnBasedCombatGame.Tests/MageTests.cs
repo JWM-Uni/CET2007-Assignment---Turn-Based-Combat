@@ -33,12 +33,10 @@ namespace TurnBasedCombatGame.Tests
         }
 
         [TestMethod]
-        public void TakeDamage_NegativeDamage_ReturnsExpectedHealth()
+        public void TakeDamage_NegativeDamage_ThrowsNegativeDamageTakenException()
         {
             Mage mage = new Mage();
-            mage.TakeDamage(-20);
-            //Should be 120 because if damage is negative it should go to 0 damage instead
-            Assert.AreEqual(120, mage.Health);
+            Assert.ThrowsException<NegativeDamageTakenException>(() => mage.TakeDamage(-20));
         }
 
         //Defend Test

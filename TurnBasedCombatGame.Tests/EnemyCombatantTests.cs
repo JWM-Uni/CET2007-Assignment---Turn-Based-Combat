@@ -33,12 +33,10 @@ namespace TurnBasedCombatGame.Tests
         }
 
         [TestMethod]
-        public void TakeDamage_NegativeDamage_ReturnsExpectedHealth()
+        public void TakeDamage_NegativeDamage_ThrowsNegativeDamageTakenException()
         {
             EnemyCombatant enemy = new EnemyCombatant();
-            enemy.TakeDamage(-20);
-            //Should be 150 because if damage is negative it should go to 0 damage instead
-            Assert.AreEqual(150, enemy.Health);
+            Assert.ThrowsException<NegativeDamageTakenException>(() => enemy.TakeDamage(-20));
         }
 
         //Attack Value Tests

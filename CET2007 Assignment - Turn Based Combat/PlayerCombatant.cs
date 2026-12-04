@@ -8,16 +8,17 @@ using static System.Net.Mime.MediaTypeNames;
 
 namespace CET2007_Assignment___Turn_Based_Combat
 {
+    /// <summary>
+    /// An abstract class PlayerCombatant used to provide each player character type with the same attributes and methods that only the player needs.
+    /// Inherits from Combatant, and implements IComparable so it can be sorted in the CharacterFactory by name
+    /// </summary>
+
     //This section allows the Json Serialiser/Deserialiser to identify which concrete class the Json data is from to format it as an object of that class when saving/loading from the file
     [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
     [JsonDerivedType(typeof(Knight), "Knight")]
     [JsonDerivedType(typeof(Archer), "Archer")]
     [JsonDerivedType(typeof(Mage), "Mage")]
 
-    /// <summary>
-    /// An abstract class PlayerCombatant used to provide each player character type with the same attributes and methods that only the player needs.
-    /// Inherits from Combatant, and implements IComparable so it can be sorted in the CharacterFactory by name
-    /// </summary>
     public abstract class PlayerCombatant : Combatant, IComparable<PlayerCombatant>
     {
         /// <summary>
@@ -80,7 +81,7 @@ namespace CET2007_Assignment___Turn_Based_Combat
         {
             if (damage < 0)
             {
-                damage = 0;
+                throw new NegativeDamageTakenException("Damage taken cannot be negative. Unable to deal damage.");
             }
             Console.WriteLine("\n" + Name + " took " + damage + " damage from the attack.");
             Logger.GetInstance().Log("Player (" + Type + ") took " + damage + " damage from the enemy attack.");

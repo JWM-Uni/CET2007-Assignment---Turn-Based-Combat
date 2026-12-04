@@ -33,12 +33,10 @@ namespace TurnBasedCombatGame.Tests
         }
 
         [TestMethod]
-        public void TakeDamage_NegativeDamage_ReturnsExpectedHealth()
+        public void TakeDamage_NegativeDamage_ThrowsNegativeDamageTakenException()
         {
             Archer archer = new Archer();
-            archer.TakeDamage(-20);
-            //Should be 160 because if damage is negative it should go to 0 damage instead
-            Assert.AreEqual(160, archer.Health);
+            Assert.ThrowsException<NegativeDamageTakenException>(() => archer.TakeDamage(-20));
         }
 
         //Defend Test

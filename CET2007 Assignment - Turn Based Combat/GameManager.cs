@@ -60,6 +60,15 @@ namespace CET2007_Assignment___Turn_Based_Combat
         /// <returns>The calculated damage of the attack</returns>
         public int NotifyDamageCalculation(int attackValue, int defenceValue)
         {
+            //Throws an error to the main at the beginning of the method if an Observer has not been subscribed to
+            if (DamageObserver == null)
+            {
+                throw new ObserverNotSubscribedException("Observer has not been subscribed to. Unable to calculate damage.");
+            }
+            if (attackValue < 0 || defenceValue < 0)
+            {
+                throw new InvalidDamageValuesException("Attack or Defence values cannot be negative. Unable to calculate damage.");
+            }
             DamageObserver.OnDamageCalculation(attackValue, defenceValue);
             return DamageObserver.ActualDamage;
         }
@@ -132,6 +141,12 @@ namespace CET2007_Assignment___Turn_Based_Combat
         /// </summary>
         public void RunGame()
         {
+            //Throws an error to the main at the beginning of the method if the player or enemy has not been assigned
+            if (Player == null || Enemy == null)
+            {
+                throw new InvalidGameStateException("Player or Enemy has not been created/assigned. Game cannot be started.");
+            }
+
             //Resets the log to record this instance of the game
             Logger.GetInstance().ResetLog();
             Logger.GetInstance().Log("Game started.");
